@@ -1,0 +1,55 @@
+
+version: '3.8'
+services:
+  api:
+    build: ./api-backend
+    env_file:
+      - ./api-backend/.env.example
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+      - socket
+
+  socket:
+    build: ./socketio-server
+    env_file:
+      - ./socketio-server/.env.example
+    ports:
+      - "4001:4001"
+    depends_on:
+      - redis
+
+  kitchen:
+    build: ./kitchen-ui
+    ports:
+      - "5173:5173"
+
+  customer:
+    build: ./customer-app
+    ports:
+      - "3000:3000"
+
+  admin:
+    build: ./admin-app
+    ports:
+      - "3001:3001"
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: qruser
+      POSTGRES_PASSWORD: qrpass
+      POSTGRES_DB: qrdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:

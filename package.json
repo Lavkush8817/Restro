@@ -1,0 +1,12 @@
+{
+  "name": "enterprise-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "echo 'Run npm install in each package or use a workspace manager (pnpm/yarn)'; exit 0",
+    "start:all": "echo 'Use docker-compose for full system or start each service individually.'"
+  }
+}
